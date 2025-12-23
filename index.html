@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ESP32 Parameter Response</title>
+</head>
+<body>
+
+<h2 id="output"></h2>
+
+<script>
+  // Get URL parameters
+  const params = new URLSearchParams(window.location.search);
+  const output = document.getElementById("output");
+
+  if (params.toString() === "") {
+    output.innerText = "No parameters received";
+  } else {
+    // Take the first parameter
+    const key = params.keys().next().value;
+    const value = params.get(key);
+
+    // Capitalize first letters
+    const capKey = key.charAt(0).toUpperCase() + key.slice(1);
+    const capValue = value.charAt(0).toUpperCase() + value.slice(1);
+
+    output.innerText = `Received: ${capKey} = ${capValue}`;
+  }
+</script>
+
+</body>
+</html>
